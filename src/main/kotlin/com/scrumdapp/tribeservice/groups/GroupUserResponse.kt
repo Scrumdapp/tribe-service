@@ -1,6 +1,6 @@
 package com.scrumdapp.tribeservice.groups
 
-data class GroupUser (
+data class GroupUserResponse (
     val userId: Long,
     val groupId: Long,
     val firstName: String,

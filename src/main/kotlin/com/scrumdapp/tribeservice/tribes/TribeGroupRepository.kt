@@ -22,5 +22,9 @@ interface TribeGroupRepository : JpaRepository<TribeGroup, Long> {
     fun findByUserId(@Param("userId") userId: Long): List<TribeGroup>
 
     fun findByTribeId(tribeId: Long): List<TribeGroup>
+
+    fun findByGroupId(groupId: Long): TribeGroup?
+
+    fun removeByGroupId(groupId: Long)
 }
 

@@ -1,6 +1,8 @@
 package com.scrumdapp.tribeservice.tribes
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
+import com.scrumdapp.tribeservice.groups.GroupCreateDto
+import com.scrumdapp.tribeservice.groups.GroupResponse
 import com.scrumdapp.tribeservice.groups.GroupServiceRequests
 import com.scrumdapp.tribeservice.tribes.dto.TribeCreateDto
 import com.scrumdapp.tribeservice.tribes.dto.TribeOverviewResponse
@@ -63,30 +65,44 @@ class TribeService(
         return patchedTribe.toResponse(tribeGroups)
     }
 
+    fun createGroupInTribe(tribeId: Long, dto: GroupCreateDto): GroupResponse {
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
+
+        val group = groupServiceRequests.createGroup(dto)
+        tribeGroupRepository.save(TribeGroup(group.id, tribe))
+
+        return group
+    }
+
     fun addGroupsToTribe(tribeId: Long, groupIds: List<Long>) {
         if (groupIds.isEmpty()) return
 
-        val userGroups = PassportContent.fromStaticSecurityContext().userGroups
+        val passport = PassportContent.fromStaticSecurityContext()
         val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
 
         val newTribeGroups = mutableListOf<TribeGroup>()
         for (id in groupIds) {
 
-            if (!userGroups.contains(id)) {
-                throw RuntimeException("One or more groups could not be added")
-            }
+            if (!passport.userGroups.contains(id)) continue
+            if (tribeGroups.any { it.groupId == id}) continue
 
-            if (!tribeGroups.any { it.groupId == id }) {
-                newTribeGroups.add(TribeGroup().apply {
-                    this.groupId = id
-                    this.tribe = tribe
-                })
-            } else {
-                throw RuntimeException("One or more groups could not be added")
-            }
+            val group = groupServiceRequests.getGroup(id)
+            if (group.groupOwner != passport.userId) continue
+
+            newTribeGroups.add(TribeGroup(id, tribe))
+
+            //TODO (give existing coaches access using saga)
         }
         tribeGroupRepository.saveAll(newTribeGroups)
+    }
+
+    fun deleteGroupFromTribe(tribeId: Long, groupId: Long) {
+        val tribeGroup = tribeGroupRepository.findByGroupId(groupId) ?: throw RuntimeException("Not found")
+
+        if (tribeGroup.tribe.id != tribeId) throw RuntimeException("Not found")
+
+        tribeGroupRepository.removeByGroupId(groupId)
     }
 
     fun getTribeUsers(tribeId: Long): List<TribeGroupUserResponse> {

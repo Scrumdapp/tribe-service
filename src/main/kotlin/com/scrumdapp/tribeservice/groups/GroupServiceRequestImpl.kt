@@ -10,11 +10,20 @@ class GroupServiceRequestImpl(
     @Value($$"${services.groupService}") private val groupServiceUrl: String,
     private val requestClient: DownstreamRequestClient
 ): GroupServiceRequests {
-    override fun getGroups(): List<PartialGroup> {
+    override fun getGroups(): List<PartialGroupResponse> {
         return requestClient.performRequest(HttpMethod.GET, "$groupServiceUrl/groups")
     }
 
-    override fun getGroupUsers(groupId: Long): List<GroupUser> {
+    override fun getGroup(groupId: Long): GroupResponse {
+        return requestClient.performRequest(HttpMethod.GET, "$groupServiceUrl/groups/$groupId")
+    }
+
+    override fun getGroupUsers(groupId: Long): List<GroupUserResponse> {
         return requestClient.performRequest(HttpMethod.GET, "$groupServiceUrl/groups/$groupId/users")
     }
+
+    override fun createGroup(dto: GroupCreateDto): GroupResponse {
+        return requestClient.performRequest(HttpMethod.POST, "$groupServiceUrl/groups", )
+    }
 }
+

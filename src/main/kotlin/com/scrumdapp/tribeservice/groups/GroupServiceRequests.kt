@@ -2,7 +2,11 @@ package com.scrumdapp.tribeservice.groups
 
 interface GroupServiceRequests {
 
-    fun getGroups(): List<PartialGroup>
+    fun getGroups(): List<PartialGroupResponse>
 
-    fun getGroupUsers(groupId: Long): List<GroupUser>
+    fun getGroup(groupId: Long): GroupResponse
+
+    fun getGroupUsers(groupId: Long): List<GroupUserResponse>
+
+    fun createGroup(dto: GroupCreateDto): GroupResponse
 }

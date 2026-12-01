@@ -10,6 +10,11 @@ import jakarta.persistence.Table
 @Table(name = "tribe_groups")
 class TribeGroup {
 
+    constructor(groupId: Long, tribe: Tribe) {
+        this.groupId = groupId
+        this.tribe = tribe
+    }
+
     @Id
     var groupId: Long = 0
 

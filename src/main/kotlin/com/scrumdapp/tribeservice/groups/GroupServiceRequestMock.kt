@@ -8,21 +8,32 @@ import org.springframework.stereotype.Service
 @Primary
 @Profile("use-mock-service")
 class GroupServiceRequestMock(): GroupServiceRequests {
-    override fun getGroups(): List<PartialGroup> {
+    override fun getGroups(): List<PartialGroupResponse> {
         return listOf(
-            PartialGroup(1, "Inner space", null, 4),
-            PartialGroup(2, "Middle space", "4_5", 6),
-            PartialGroup(6, "Outer space", "bg_green", 2),
+            PartialGroupResponse(1, "Inner space", null, 4),
+            PartialGroupResponse(2, "Middle space", "4_5", 6),
+            PartialGroupResponse(6, "Outer space", "bg_green", 2),
         )
     }
 
-    override fun getGroupUsers(groupId: Long): List<GroupUser> {
+    override fun getGroup(groupId: Long): GroupResponse {
+        return GroupResponse(
+            groupId,
+            "Inner space",
+            null,
+            true,
+            emptyList(),
+            1
+        )
+    }
+
+    override fun getGroupUsers(groupId: Long): List<GroupUserResponse> {
         return listOf(
-            GroupUser(1, groupId, "Johny", "Dab", false),
-            GroupUser(2, groupId, "KVM", "", false),
-            GroupUser(4, groupId, "Meh", "Mc Meh", false),
-            GroupUser(6, groupId, "Max", "", false),
-            GroupUser(22, groupId, "John", "Doe", false),
+            GroupUserResponse(1, groupId, "Johny", "Dab", false),
+            GroupUserResponse(2, groupId, "KVM", "", false),
+            GroupUserResponse(4, groupId, "Meh", "Mc Meh", false),
+            GroupUserResponse(6, groupId, "Max", "", false),
+            GroupUserResponse(22, groupId, "John", "Doe", false),
         )
     }
 }
