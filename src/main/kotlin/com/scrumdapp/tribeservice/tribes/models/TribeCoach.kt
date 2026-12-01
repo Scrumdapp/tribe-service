@@ -11,6 +11,12 @@ import jakarta.persistence.Table
 @Table(name = "tribe_coaches")
 @IdClass(TribeCoachId::class)
 class TribeCoach {
+
+    constructor(id: TribeCoachId) {
+        this.userId = id.userId
+        this.tribe = id.tribe
+    }
+
     @Id
     @ManyToOne
     @JoinColumn(name = "tribe_id")
