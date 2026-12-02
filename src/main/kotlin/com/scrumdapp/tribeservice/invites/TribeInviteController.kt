@@ -22,7 +22,7 @@ class TribeInviteController(
         @PathVariable("tribeId") tribeId: Long,
         @RequestParam(required = true) token: String,
         @Passport passport: PassportContent
-    ) {
-        tribeInviteService.addTribeCoach(passport.userId, tribeId, token)
+    ): TribeInviteResponse {
+        return tribeInviteService.addTribeCoach(passport.userId, tribeId, token)
     }
 }

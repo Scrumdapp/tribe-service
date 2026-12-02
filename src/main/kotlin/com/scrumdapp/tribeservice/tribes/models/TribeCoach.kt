@@ -12,9 +12,9 @@ import jakarta.persistence.Table
 @IdClass(TribeCoachId::class)
 class TribeCoach {
 
-    constructor(id: TribeCoachId) {
-        this.userId = id.userId
-        this.tribe = id.tribe
+    constructor(userId: Long, tribe: Tribe) {
+        this.userId = userId
+        this.tribe = tribe
     }
 
     @Id

@@ -41,10 +41,8 @@ class TribeService(
         }
         val savedTribe = tribeRepository.save(tribe)
 
-        val coach = TribeCoach().apply {
-            this.userId = userId
-            this.tribe = savedTribe
-        }
+        val coach = TribeCoach(userId, tribe)
+
         tribeCoachRepository.save(coach)
 
         return savedTribe.toResponse(emptyList())
@@ -121,7 +119,7 @@ class TribeService(
         return tribeGroupUsers
     }
 
-    private fun getTribeGroups(tribeId: Long): List<TribeResponseGroup> {
+    fun getTribeGroups(tribeId: Long): List<TribeResponseGroup> {
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
         val userGroups = groupServiceRequests.getGroups()
 
