@@ -23,11 +23,11 @@ class TribeCheckpointService(
         date: LocalDate
     ): List<TribeCheckpointsDto> {
 
-        val groups = tribeService.getTribeGroups(tribeId)
+        val groups = tribeService.getTribeGroupIds(tribeId)
 
         val sessionsByGroup = groups.associate { group ->
-            group.id to checkpointServiceRequests
-                .getCheckpointSessions(group.id, date)
+            group to checkpointServiceRequests
+                .getCheckpointSessions(group, date)
         }
 
         val sessionNames = sessionsByGroup.values
@@ -39,14 +39,14 @@ class TribeCheckpointService(
 
         return sessionNames.map { sessionName ->
 
-            val groupSessions = groups.map { group ->
+            val groupSessions = groups.map { groupId ->
 
-                val session = sessionsByGroup[group.id]
+                val session = sessionsByGroup[groupId]
                     ?.find { it.name == sessionName }
 
                 if (session == null) {
                     TribeCheckpointGroup(
-                        groupId = group.id,
+                        groupId = groupId,
                         status = SessionStatus.NOT_STARTED,
                         session = null
                     )
@@ -54,12 +54,12 @@ class TribeCheckpointService(
 
                     val checkpoints = checkpointServiceRequests
                         .getCheckpointsBySessionId(
-                            group.id,
+                            groupId,
                             session.id
                         )
 
-                    val users = usersByGroup.getOrPut(group.id) {
-                        groupServiceRequests.getGroupUsers(group.id)
+                    val users = usersByGroup.getOrPut(groupId) {
+                        groupServiceRequests.getGroupUsers(groupId)
                     }
 
                     val presences = checkpoints.mapNotNull { checkpoint ->
@@ -96,7 +96,7 @@ class TribeCheckpointService(
                     }
 
                     TribeCheckpointGroup(
-                        groupId = group.id,
+                        groupId = groupId,
                         status = status,
                         session = TribeCheckpointSession(
                             sessionId = session.id,
@@ -121,11 +121,11 @@ class TribeCheckpointService(
         month: YearMonth?
     ): SessionDateDto {
 
-        val groups = tribeService.getTribeGroups(tribeId)
+        val groups = tribeService.getTribeGroupIds(tribeId)
 
         val responses = groups.map { group ->
             checkpointServiceRequests.getCheckpointDates(
-                group.id,
+                group,
                 month
             )
         }
@@ -154,9 +154,9 @@ class TribeCheckpointService(
         tribeId: Long
     ): List<String> {
 
-        return tribeService.getTribeGroups(tribeId)
-            .flatMap { group ->
-                checkpointServiceRequests.getCheckpointMonths(group.id)
+        return tribeService.getTribeGroupIds(tribeId)
+            .flatMap { groupId ->
+                checkpointServiceRequests.getCheckpointMonths(groupId)
             }
             .distinct()
             .sortedDescending()

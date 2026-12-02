@@ -69,11 +69,17 @@ class TribeService(
             val item = TribeGroupResponse(
                 tribeGroup.groupId,
                 group.name,
-                group.memberCount
+                group.memberCount ?: groupServiceRequests.getGroupUsers(group.id).size
             )
             groups.add(item)
         }
         return groups
     }
-}
 
+    fun getTribeGroupIds(tribeId: Long): List<Long> {
+        val accessibleGroupIds = groupServiceRequests.getGroups().map { it.id }.toSet()
+        return tribeGroupRepository.findByTribeId(tribeId)
+            .map { it.groupId }
+            .filter { it in accessibleGroupIds }
+    }
+}

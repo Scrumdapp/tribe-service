@@ -20,10 +20,10 @@ class SecurityConfiguration(
         http
             .csrf { it.disable() }
             .usePassport(passportFilter)
-
             .authorizeHttpRequests {
                 it.requestMatchers("/tribes").hasAuthority("COACH")
                 it.requestMatchers("/tribes/{tribeId}").hasAuthority("COACH")
+                it.requestMatchers("/tribes/{tribeId}/sessions").hasAuthority("COACH")
                 it.requestMatchers("/tribes/{tribeId}/sessions/*").hasAuthority("COACH")
             }
 

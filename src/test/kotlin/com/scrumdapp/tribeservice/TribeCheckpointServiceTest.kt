@@ -37,7 +37,7 @@ class TribeCheckpointServiceTest {
     fun `returns empty list when tribe has no groups`() {
         val date = LocalDate.now()
 
-        `when`(tribeService.getTribeGroups(tribeId))
+        `when`(tribeService.getTribeGroupIds(tribeId))
             .thenReturn(emptyList())
 
         val result = service.getCheckpoints(tribeId, date)
@@ -65,8 +65,8 @@ class TribeCheckpointServiceTest {
             name = "Daily"
         )
 
-        `when`(tribeService.getTribeGroups(tribeId))
-            .thenReturn(listOf(group))
+        `when`(tribeService.getTribeGroupIds(tribeId))
+            .thenReturn(listOf(groupId))
 
         `when`(checkpointServiceRequests
             .getCheckpointSessions(groupId, date))
@@ -113,8 +113,8 @@ class TribeCheckpointServiceTest {
             Checkpoint(2L, 100L, 2L, null, null, 2, null)
         )
 
-        `when`(tribeService.getTribeGroups(tribeId))
-            .thenReturn(listOf(group))
+        `when`(tribeService.getTribeGroupIds(tribeId))
+            .thenReturn(listOf(groupId))
 
         `when`(checkpointServiceRequests
             .getCheckpointSessions(groupId, date))
@@ -149,8 +149,8 @@ class TribeCheckpointServiceTest {
             )
         )
 
-        `when`(tribeService.getTribeGroups(tribeId))
-            .thenReturn(listOf(group))
+        `when`(tribeService.getTribeGroupIds(tribeId))
+            .thenReturn(listOf(groupId))
 
         `when`(checkpointServiceRequests
             .getCheckpointDates(groupId, month))
@@ -163,17 +163,17 @@ class TribeCheckpointServiceTest {
 
     @Test
     fun `returns unique checkpoint months`() {
-        val secondGroup = TribeGroupResponse(20L, "Group 2", 4)
+        val secondGroupId = 20L
 
-        `when`(tribeService.getTribeGroups(tribeId))
-            .thenReturn(listOf(group, secondGroup))
+        `when`(tribeService.getTribeGroupIds(tribeId))
+            .thenReturn(listOf(groupId, secondGroupId))
 
         `when`(checkpointServiceRequests
             .getCheckpointMonths(groupId))
             .thenReturn(listOf("2026-11", "2026-10"))
 
         `when`(checkpointServiceRequests
-            .getCheckpointMonths(20L))
+            .getCheckpointMonths(secondGroupId))
             .thenReturn(listOf("2026-11", "2026-09"))
 
         val result = service.getCheckpointMonths(tribeId)
