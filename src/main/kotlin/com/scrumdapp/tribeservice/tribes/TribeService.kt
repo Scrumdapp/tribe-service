@@ -103,8 +103,7 @@ class TribeService(
             if (!passport.userGroups.contains(id)) continue
             if (tribeGroups.any { it.groupId == id}) continue
 
-//            val group = groupServiceRequests.getGroup(id)
-            val group = GroupResponse(id, "test", null, true, emptyList(), passport.userId)
+            val group = groupServiceRequests.getGroup(id)
             if (group.groupOwner != passport.userId) continue
 
             newTribeGroups.add(TribeGroup(id, tribe))
