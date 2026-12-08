@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.utils
+package com.scrumdapp.tribeservice.requestclient
 
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.HttpHeaders

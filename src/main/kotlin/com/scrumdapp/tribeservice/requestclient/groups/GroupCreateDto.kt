@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.groups
+package com.scrumdapp.tribeservice.requestclient.groups
 
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size

@@ -1,6 +1,6 @@
-package com.scrumdapp.tribeservice.groups
+package com.scrumdapp.tribeservice.requestclient.groups
 
-import com.scrumdapp.tribeservice.utils.DownstreamRequestClient
+import com.scrumdapp.tribeservice.requestclient.DownstreamRequestClient
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.HttpMethod
 import org.springframework.stereotype.Service
