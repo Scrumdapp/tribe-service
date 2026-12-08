@@ -2,12 +2,12 @@ package com.scrumdapp.tribeservice.tribes
 
 import com.scrumdapp.passportplugin.annotations.passportController.Passport
 import com.scrumdapp.passportplugin.jwt.PassportContent
-import com.scrumdapp.tribeservice.groups.GroupCreateDto
-import com.scrumdapp.tribeservice.groups.GroupResponse
+import com.scrumdapp.tribeservice.requestclient.groups.GroupCreateDto
+import com.scrumdapp.tribeservice.requestclient.groups.GroupResponse
 import com.scrumdapp.tribeservice.security.HasTribeAccess
 import com.scrumdapp.tribeservice.tribes.dto.TribeCreateDto
 import com.scrumdapp.tribeservice.tribes.dto.TribeGroupImportDto
-import com.scrumdapp.tribeservice.tribes.dto.TribeGroupUserResponse
+import com.scrumdapp.tribeservice.tribes.dto.TribeGroupsResponseDto
 import com.scrumdapp.tribeservice.tribes.dto.TribeOverviewResponse
 import com.scrumdapp.tribeservice.tribes.dto.TribePatchDto
 import com.scrumdapp.tribeservice.tribes.dto.TribeResponseDto
@@ -65,9 +65,9 @@ class TribeController(
 
     @GetMapping("/{tribeId}/groups")
     @HasTribeAccess
-    fun getGroups(
+    fun getTribeGroups(
         @PathVariable tribeId: Long,
-    ): List<TribeResponseGroup> {
+    ): List<TribeGroupsResponseDto> {
         return tribeService.getTribeGroups(tribeId)
     }
 
@@ -97,14 +97,6 @@ class TribeController(
         @PathVariable groupId: Long,
     ) {
         tribeService.deleteGroupFromTribe(tribeId, groupId)
-    }
-
-    @GetMapping("/{tribeId}/users")
-    @HasTribeAccess
-    fun getTribeUsers(
-        @PathVariable tribeId: Long,
-    ): List<TribeGroupUserResponse> {
-        return tribeService.getTribeUsers(tribeId)
     }
 }
 

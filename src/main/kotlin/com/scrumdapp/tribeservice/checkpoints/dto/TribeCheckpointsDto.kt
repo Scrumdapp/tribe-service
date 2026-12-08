@@ -1,4 +1,4 @@
-//package com.scrumdapp.tribeservice.checkpointsessions.dto
+package com.scrumdapp.tribeservice.checkpoints.dto
 //
 //import com.scrumdapp.tribeservice.checkpointsessions.CheckpointPresence
 //import com.scrumdapp.tribeservice.checkpointsessions.SessionStatus

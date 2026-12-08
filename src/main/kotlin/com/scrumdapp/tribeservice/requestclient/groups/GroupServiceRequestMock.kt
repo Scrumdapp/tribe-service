@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.groups
+package com.scrumdapp.tribeservice.requestclient.groups
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
 import org.springframework.context.annotation.Primary
@@ -39,15 +39,15 @@ class GroupServiceRequestMock(): GroupServiceRequests {
     }
 
     override fun createGroup(dto: GroupCreateDto): GroupResponse {
-        val ownUserId = PassportContent.fromStaticSecurityContext().userId
+        val userId = PassportContent.fromStaticSecurityContext().userId
 
         return GroupResponse(
-            69,
-            "Newest space",
+            6,
+            dto.name,
             null,
             true,
             emptyList(),
-            ownUserId
+            userId
         )
     }
 }

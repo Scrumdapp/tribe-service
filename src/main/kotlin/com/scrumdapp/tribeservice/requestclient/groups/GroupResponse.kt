@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.groups
+package com.scrumdapp.tribeservice.requestclient.groups
 
 data class GroupResponse(
     val id: Long,
