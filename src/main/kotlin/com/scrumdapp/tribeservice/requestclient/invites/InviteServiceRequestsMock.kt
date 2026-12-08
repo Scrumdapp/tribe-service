@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.invites
+package com.scrumdapp.tribeservice.requestclient.invites
 
 import org.springframework.context.annotation.Primary
 import org.springframework.context.annotation.Profile

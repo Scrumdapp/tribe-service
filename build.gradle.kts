@@ -30,6 +30,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("com.scrumdapp.pkgs:error-handling-package:1.0.0")
+    implementation("com.scrumdapp.pkgs:kafka:0.0.11")
     implementation("com.scrumdapp:passport-plugin:0.0.3")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("tools.jackson.module:jackson-module-kotlin")

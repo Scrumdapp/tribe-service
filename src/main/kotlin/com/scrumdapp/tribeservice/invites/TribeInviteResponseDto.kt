@@ -2,7 +2,7 @@ package com.scrumdapp.tribeservice.invites
 
 import com.scrumdapp.tribeservice.tribes.models.Tribe
 
-data class TribeInviteResponse(
+data class TribeInviteResponseDto(
     val id: Long,
     val name: String,
     val backgroundPreference: String?,
@@ -11,8 +11,8 @@ data class TribeInviteResponse(
     val isActive: Boolean,
 ) {
     companion object {
-        fun fromEntity(tribe: Tribe, groupIds: List<Long>): TribeInviteResponse {
-            return TribeInviteResponse(
+        fun fromEntity(tribe: Tribe, groupIds: List<Long>): TribeInviteResponseDto {
+            return TribeInviteResponseDto(
                 tribe.id,
                 tribe.name,
                 tribe.backgroundPreference,

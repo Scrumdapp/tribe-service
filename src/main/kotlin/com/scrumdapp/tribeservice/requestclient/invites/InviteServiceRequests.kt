@@ -1,4 +1,4 @@
-package com.scrumdapp.tribeservice.invites
+package com.scrumdapp.tribeservice.requestclient.invites
 
 interface InviteServiceRequests {
 

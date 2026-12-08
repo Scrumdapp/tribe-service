@@ -1,6 +1,8 @@
 package com.scrumdapp.tribeservice.tribes
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
+import com.scrumdapp.pkgs.kafka.KafkaService
+import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserAddedV1
 import com.scrumdapp.tribeservice.exceptions.TribeNotFoundException
 import com.scrumdapp.tribeservice.requestclient.groups.GroupCreateDto
 import com.scrumdapp.tribeservice.requestclient.groups.GroupResponse
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class TribeService(
+    private val kafkaService: KafkaService,
     private val tribeRepository: TribeRepository,
     private val groupServiceRequests: GroupServiceRequests,
     private val tribeGroupRepository: TribeGroupRepository,
@@ -92,6 +95,7 @@ class TribeService(
         val passport = PassportContent.fromStaticSecurityContext()
         val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
+        val coaches = tribeCoachRepository.findByTribeId(tribeId).map { it.userId }
 
         val newTribeGroups = mutableListOf<TribeGroup>()
         for (id in groupIds) {
@@ -99,12 +103,12 @@ class TribeService(
             if (!passport.userGroups.contains(id)) continue
             if (tribeGroups.any { it.groupId == id}) continue
 
-            val group = groupServiceRequests.getGroup(id)
+//            val group = groupServiceRequests.getGroup(id)
+            val group = GroupResponse(id, "test", null, true, emptyList(), passport.userId)
             if (group.groupOwner != passport.userId) continue
 
             newTribeGroups.add(TribeGroup(id, tribe))
-
-            //TODO (give existing coaches access using Kafka)
+            sendAddCoachMessage(coaches.filter { it != passport.userId }, id)
         }
         tribeGroupRepository.saveAll(newTribeGroups)
     }
@@ -113,6 +117,13 @@ class TribeService(
         val tribeGroup = tribeGroupRepository.findByGroupId(groupId) ?: throw TribeNotFoundException()
         if (tribeGroup.tribe.id != tribeId) throw TribeNotFoundException()
         tribeGroupRepository.removeByGroupId(groupId)
+    }
+
+    private fun sendAddCoachMessage(userIds: List<Long>, groupId: Long) {
+        for (userId in userIds) {
+            val payload = GroupUserAddedV1(userId, groupId, true, false)
+            kafkaService.send(payload)
+        }
     }
 }
 

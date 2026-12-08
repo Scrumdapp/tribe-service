@@ -20,8 +20,8 @@ class TribeCoach {
     @Id
     @ManyToOne
     @JoinColumn(name = "tribe_id")
-    var tribe: Tribe? = null
+    var tribe: Tribe = Tribe()
 
     @Id
-    var userId: Long? = null
+    var userId: Long = 0
 }

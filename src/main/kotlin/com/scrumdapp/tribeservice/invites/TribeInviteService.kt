@@ -1,5 +1,6 @@
 package com.scrumdapp.tribeservice.invites
 
+import com.scrumdapp.tribeservice.requestclient.invites.InviteServiceRequests
 import com.scrumdapp.tribeservice.tribes.TribeCoachRepository
 import com.scrumdapp.tribeservice.tribes.TribeGroupRepository
 import com.scrumdapp.tribeservice.tribes.TribeRepository
@@ -14,7 +15,7 @@ class TribeInviteService(
     private val inviteServiceRequests: InviteServiceRequests,
 ) {
 
-    fun addTribeCoach(userId: Long, tribeId: Long, safetyToken: String): TribeInviteResponse {
+    fun addTribeCoach(userId: Long, tribeId: Long, safetyToken: String): TribeInviteResponseDto {
 
         if (!inviteServiceRequests.validateSafetyToken(safetyToken).valid) {
             throw RuntimeException("no valid token")
@@ -25,6 +26,6 @@ class TribeInviteService(
 
         val groupIds = tribeGroupRepository.findByTribeId(tribeId).map { it.groupId }
 
-        return TribeInviteResponse.fromEntity(tribe, groupIds)
+        return TribeInviteResponseDto.fromEntity(tribe, groupIds)
     }
 }
