@@ -1,6 +1,5 @@
 package com.scrumdapp.tribeservice.tribes
 
-import com.scrumdapp.tribeservice.tribes.dto.TribeResponseGroup
 import com.scrumdapp.tribeservice.tribes.dto.TribeOverviewResponse
 import com.scrumdapp.tribeservice.tribes.dto.TribePatchDto
 import com.scrumdapp.tribeservice.tribes.dto.TribeResponseDto

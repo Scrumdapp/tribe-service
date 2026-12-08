@@ -1,6 +1,7 @@
 package com.scrumdapp.tribeservice.tribes
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
+import com.scrumdapp.tribeservice.exceptions.TribeNotFoundException
 import com.scrumdapp.tribeservice.requestclient.groups.GroupCreateDto
 import com.scrumdapp.tribeservice.requestclient.groups.GroupResponse
 import com.scrumdapp.tribeservice.requestclient.groups.GroupServiceRequests
@@ -33,7 +34,7 @@ class TribeService(
     }
 
     fun getTribeById(tribeId: Long): TribeResponseDto {
-        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
 
         return tribe.toResponse(tribeGroups)
@@ -71,7 +72,7 @@ class TribeService(
     }
 
     fun updateTribe(tribeId: Long, dto: TribePatchDto): TribeResponseDto {
-        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
 
         val patchedTribe = tribe.patch(dto)
@@ -79,7 +80,7 @@ class TribeService(
     }
 
     fun createGroupInTribe(tribeId: Long, dto: GroupCreateDto): GroupResponse {
-        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
 
         val group = groupServiceRequests.createGroup(dto)
         tribeGroupRepository.save(TribeGroup(group.id, tribe))
@@ -91,7 +92,7 @@ class TribeService(
         if (groupIds.isEmpty()) return
 
         val passport = PassportContent.fromStaticSecurityContext()
-        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Not found")
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
         val tribeGroups = tribeGroupRepository.findByTribeId(tribeId)
 
         val newTribeGroups = mutableListOf<TribeGroup>()
@@ -111,8 +112,8 @@ class TribeService(
     }
 
     fun deleteGroupFromTribe(tribeId: Long, groupId: Long) {
-        val tribeGroup = tribeGroupRepository.findByGroupId(groupId) ?: throw RuntimeException("Not found")
-        if (tribeGroup.tribe.id != tribeId) throw RuntimeException("Not found")
+        val tribeGroup = tribeGroupRepository.findByGroupId(groupId) ?: throw TribeNotFoundException()
+        if (tribeGroup.tribe.id != tribeId) throw TribeNotFoundException()
         tribeGroupRepository.removeByGroupId(groupId)
     }
 }

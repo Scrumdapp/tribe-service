@@ -66,7 +66,7 @@ class TribeController(
     fun getTribeGroups(
         @PathVariable tribeId: Long,
     ): List<TribeGroupsResponseDto> {
-        tribeService.getTribeGroups(tribeId)
+        return tribeService.getTribeGroups(tribeId)
     }
 
     @PostMapping("/{tribeId}/groups")
