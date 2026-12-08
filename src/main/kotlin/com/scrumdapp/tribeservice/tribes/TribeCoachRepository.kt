@@ -8,5 +8,6 @@ import org.springframework.stereotype.Repository
 @Repository
 interface TribeCoachRepository: JpaRepository<TribeCoach, TribeCoachId> {
 
+    fun findByTribeId(tribeId: Long): List<TribeCoach>
     fun existsByUserIdAndTribeId(userId: Long, tribeId: Long): Boolean
 }
