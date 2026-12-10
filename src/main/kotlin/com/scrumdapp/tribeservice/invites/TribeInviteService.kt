@@ -1,6 +1,6 @@
 package com.scrumdapp.tribeservice.invites
 
-import com.scrumdapp.tribeservice.requestclient.invites.InviteServiceRequests
+import com.scrumdapp.tribeservice.exceptions.TribeNotFoundException
 import com.scrumdapp.tribeservice.tribes.TribeCoachRepository
 import com.scrumdapp.tribeservice.tribes.TribeGroupRepository
 import com.scrumdapp.tribeservice.tribes.TribeRepository
@@ -12,20 +12,18 @@ class TribeInviteService(
     private val tribeRepository: TribeRepository,
     private val tribeCoachRepository: TribeCoachRepository,
     private val tribeGroupRepository: TribeGroupRepository,
-    private val inviteServiceRequests: InviteServiceRequests,
 ) {
 
-    fun addTribeCoach(userId: Long, tribeId: Long, safetyToken: String): TribeInviteResponseDto {
+    fun addTribeCoach(userId: Long, tribeId: Long): TribeInviteResponseDto {
 
-        if (!inviteServiceRequests.validateSafetyToken(safetyToken).valid) {
-            throw RuntimeException("no valid token")
-        }
-
-        val tribe = tribeRepository.getTribeById(tribeId) ?: throw RuntimeException("Tribe doesn't exist")
+        val tribe = tribeRepository.getTribeById(tribeId) ?: throw TribeNotFoundException()
         tribeCoachRepository.save(TribeCoach(userId, tribe))
 
         val groupIds = tribeGroupRepository.findByTribeId(tribeId).map { it.groupId }
-
         return TribeInviteResponseDto.fromEntity(tribe, groupIds)
+    }
+
+    fun removeTribeCoach(userId: Long, tribeId: Long) {
+        tribeCoachRepository.removeByTribeIdAndUserId(userId, tribeId)
     }
 }
