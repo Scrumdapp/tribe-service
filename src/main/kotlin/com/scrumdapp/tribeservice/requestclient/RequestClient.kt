@@ -5,7 +5,7 @@ import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.http.MediaType
 import org.springframework.security.core.context.SecurityContextHolder
-import org.springframework.security.oauth2.jwt.Jwt
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.toEntity
@@ -20,9 +20,11 @@ class DownstreamRequestClient(
 ) {
 
     private fun getAuthHeader(): String {
-
-        val jwt = SecurityContextHolder.getContext().authentication as Jwt
-        return "bearer ${jwt.tokenValue}"
+        val authentication = SecurityContextHolder.getContext().authentication as JwtAuthenticationToken
+        val tokenValue = authentication.token.tokenValue
+            .replace(Regex("^(?:Bearer\\s+)+", RegexOption.IGNORE_CASE), "")
+            .trim()
+        return "Bearer $tokenValue"
     }
 
     final inline fun <reified T> performRequest(method: HttpMethod, uri: String, body: Any? = null): T {

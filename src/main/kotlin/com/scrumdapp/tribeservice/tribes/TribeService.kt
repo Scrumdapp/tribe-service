@@ -124,5 +124,11 @@ class TribeService(
             kafkaService.send(payload)
         }
     }
-}
 
+    fun getTribeGroupIds(tribeId: Long): List<Long> {
+        val accessibleGroupIds = groupServiceRequests.getGroups().map { it.id }.toSet()
+        return tribeGroupRepository.findByTribeId(tribeId)
+            .map { it.groupId }
+            .filter { it in accessibleGroupIds }
+    }
+}
